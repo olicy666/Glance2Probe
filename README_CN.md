@@ -10,6 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2B5B84.svg)](LICENSE)
 [![Preprint PDF](https://img.shields.io/badge/论文全文-PDF-1E293B.svg)](paper/Glance2Probe_Preprint.pdf)
+[![1080p 演示视频](https://img.shields.io/badge/演示视频-1080p%20现代隐形厨房-10B981.svg)](https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4)
 [![English README](https://img.shields.io/badge/Docs-English-2A8C7D.svg)](README.md)
 
 </div>
@@ -19,6 +20,27 @@
 <div align="center">
   <img src="docs/assets/fig1_teaser.png" width="98%" alt="Glance2Probe Teaser" />
 </div>
+
+---
+
+## 实拍演示 — 现代隐形厨房挑战（6-DoF ARX X5 零样本闭环）
+
+以下全部画面均在 **Isaac Sim 5.1 / PhysX 5** 中实时仿真渲染，直接部署**完全冻结、零厨房微调的 `0.66M Glance2Probe-3D`** 与真实 6-DoF ARX X5 动力学控制：
+
+<div align="center">
+  <a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">
+    <img src="docs/assets/hidden_kitchen_preview.gif" width="92%" alt="Glance2Probe 现代隐形厨房挑战 1080p 演示预览" />
+  </a>
+  <br/>
+  <strong><a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">▶ 点击观看 / 下载 1080p 全高清完整视频（33.5 秒，7.1 MB MP4）</a></strong>
+</div>
+
+| 幕次 | 隐形厨房挑战 | 对照组表现 | **Glance2Probe-3D（0.66M 冻结零样本）** | 核心亮点 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Act 1** | 按压反弹橡木抽屉（`-Y`） | 盲探 Blind：**失败**（`650 ms` 超时） | **通过 ✓**（`200 ms`，`8.5 N`） | 3D 先验预排除 22/24 错误轴向 |
+| **Act 2** | 隐藏合页胡桃木门（`52°` 倾斜相机） | DINOv2-L（305.1M）：**失败**（先验 `0.0%`） | **通过 ✓**（`317 ms`，`23.3 N`） | 参数小 `460×` · TCP 3D 天然旋转不变 |
+| **Act 3** | 按压/旋转两用咖啡机旋钮（`+Ry`） | — *（首探 `-Y` 遇刚性止挡）* | **通过 ✓**（`567 ms`，`24.0 N`） | 2 步 VoI 闭环自适应切 `+Ry` 拧开 |
+| **Act 4** | 儿童安全暗钩弹性假锁（`Locked`） | 刚性锁：**通过 ✓**（`0 mm`，`24.0 N`） | **通过 ✓**（`367 ms`，`28.2 → 4.2 mm`） | Load–Unload 回弹识破 `28.2 mm` 假位移 |
 
 ---
 

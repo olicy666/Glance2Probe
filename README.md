@@ -12,6 +12,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-2A8C7D.svg)](requirements.txt)
 [![Isaac Lab / PhysX](https://img.shields.io/badge/Simulator-Isaac%20Lab%20%2F%20PhysX-C88A2E.svg)](src/fullarm_transfer/run_arx_x5_fullarm.py)
 [![Preprint PDF](https://img.shields.io/badge/Paper-Preprint%20PDF-1E293B.svg)](paper/Glance2Probe_Preprint.pdf)
+[![1080p Demo Video](https://img.shields.io/badge/Demo-1080p%20Hidden%20Kitchen-10B981.svg)](https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4)
 [![中文文档](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-C45A3B.svg)](README_CN.md)
 
 </div>
@@ -23,6 +24,27 @@
   <br/>
   <em><strong>Glance2Probe Overview:</strong> (a) Five articulated mechanism families spanning 24 SE(3) TCP motion modes under four visually indistinguishable latent regimes. (b) Real 2,048-point robot-frame TCP point cloud concentrating <code>Glance2Probe-3D</code> prior mass (97.8% on 3 plausible modes) to guide a frozen wrench-bounded contact identifier (Load + 117 ms Unload within 650 ms / 10.5 N·s). (c) Headline safe identification gains across all three experimental suites.</em>
 </div>
+
+---
+
+## Live Demo — The Modern Hidden Kitchen Challenge (Zero-Shot ARX X5)
+
+All footage below is rendered live in **Isaac Sim 5.1 / PhysX 5** with our **100% frozen zero-shot `0.66M Glance2Probe-3D`** policy, gravity-compensated wrist F/T control, and full 6-DoF **ARX X5** dynamics (zero kitchen fine-tuning).
+
+<div align="center">
+  <a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">
+    <img src="docs/assets/hidden_kitchen_preview.gif" width="92%" alt="Glance2Probe Modern Hidden Kitchen Challenge 1080p Preview" />
+  </a>
+  <br/>
+  <strong><a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">▶ Watch / Download Full 1080p HD Video (33.5 s, 7.1 MB MP4)</a></strong>
+</div>
+
+| Act | Kitchen Challenge | Baseline Outcome | **Glance2Probe-3D (0.66M, Frozen)** | Key Mechanism |
+| :--- | :--- | :--- | :--- | :--- |
+| **Act 1** | Push-to-Open Oak Pantry Drawer (`-Y`) | Blind: **FAIL** (`650 ms` timeout) | **PASS ✓** (`200 ms`, `8.5 N`) | 3D prior eliminates 22 of 24 wrong axes |
+| **Act 2** | Hidden-Hinge Walnut Door (`52°` tilted cam) | DINOv2-L (305.1M): **FAIL** (`0.0%` prior) | **PASS ✓** (`317 ms`, `23.3 N`) | `460×` smaller · roll-invariant TCP 3D |
+| **Act 3** | Dual-Mode Espresso Rotary Dial (`+Ry`) | — *(1st probe `-Y` hits rigid stop)* | **PASS ✓** (`567 ms`, `24.0 N`) | 2-step VoI adapts in closed loop to `+Ry` |
+| **Act 4** | Child-Safety Elastic-Lock Trap (`Locked`) | Rigid Lock: **PASS ✓** (`0 mm`, `24.0 N`) | **PASS ✓** (`367 ms`, `28.2 → 4.2 mm`) | Load–Unload recoil exposes false yield |
 
 ---
 
