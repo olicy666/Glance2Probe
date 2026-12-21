@@ -216,20 +216,20 @@ def make_fig3():
     seeds = ["2026", "2027", "2028"]
     agg = p3["multiseed_aggregate"]["B_Main_650ms"]["models"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.15), gridspec_kw={"width_ratios": [1.04, 1.46, 0.96]})
-    fig.subplots_adjust(left=0.062, right=0.982, top=0.87, bottom=0.18, wspace=0.38)
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.15), gridspec_kw={"width_ratios": [1.22, 1.48, 0.96]})
+    fig.subplots_adjust(left=0.058, right=0.985, top=0.87, bottom=0.18, wspace=0.44)
 
     # --- (a) ID -> OOD slopegraph (focal-only color discipline!) ---
     ax = axes[0]
     slope_models = [
-        ("Oracle_Geo",       "Oracle",      C_SLATE, "--", 1.25, 0.85,  0.28, False),
-        ("rgbd_late_fusion", "Late Fusion", C_TEAL,  "-",  2.15, 1.00,  0.34, True),
-        ("pointnet2_xyz",    "PointNet++",  C_NAVY,  "-",  2.15, 1.00, -0.46, True),
-        ("dinov2_rgb",       "DINOv2-L",    C_TERRA, "-",  1.95, 1.00,  0.46, True),
-        ("rgbd_fusion",      "Early RGB-D", C_LGRAY, ":",  1.15, 0.85, -0.56, False),
-        ("depth_2d",         "2D Depth",    C_LGRAY, "-",  1.00, 0.80, -0.20, False),
-        ("xyz_image",        "XYZ Image",   C_LGRAY, "-",  1.00, 0.80,  0.00, False),
-        ("rgb_scratch",      "RGB Scratch", C_LGRAY, "-",  1.00, 0.80,  0.00, False),
+        ("Oracle_Geo",       "Oracle",            C_SLATE, "--", 1.25, 0.85,  0.28, False),
+        ("rgbd_late_fusion", "Glance2Probe-Fuse", C_TEAL,  "-",  2.15, 1.00,  0.34, True),
+        ("pointnet2_xyz",    "Glance2Probe-3D",   C_NAVY,  "-",  2.15, 1.00, -0.46, True),
+        ("dinov2_rgb",       "DINOv2-L (305M)",   C_TERRA, "-",  1.95, 1.00,  0.46, True),
+        ("rgbd_fusion",      "Early RGB-D",       C_LGRAY, ":",  1.15, 0.85, -0.56, False),
+        ("depth_2d",         "2D Depth",          C_LGRAY, "-",  1.00, 0.80, -0.20, False),
+        ("xyz_image",        "XYZ Image",         C_LGRAY, "-",  1.00, 0.80,  0.00, False),
+        ("rgb_scratch",      "RGB Scratch",       C_LGRAY, "-",  1.00, 0.80,  0.00, False),
     ]
     for key, lbl, col, ls, lw, alp, yoff, focal in slope_models:
         y_id = 100.0 * agg[key]["id"]["safeid_mean"]
@@ -239,13 +239,13 @@ def make_fig3():
         if abs(yoff) > 0.14:
             ax.plot([1.03, 1.12], [y_od, y_od + yoff], color=col, lw=0.6, alpha=0.65)
         ax.text(1.14, y_od + yoff, f"{lbl} ({y_od:.1f})",
-                fontsize=7.8 if focal else 7.2,
+                fontsize=7.3 if focal else 6.9,
                 fontweight="bold" if focal else "normal",
                 color=col if focal else C_SUB, va="center", ha="left")
 
     ax.set_xticks([0.0, 1.0])
     ax.set_xticklabels(["In-dist.\n(ID)", "Out-of-dist.\n(OOD)"], fontsize=8.3)
-    ax.set_xlim(-0.14, 2.28)
+    ax.set_xlim(-0.14, 2.75)
     ax.set_ylim(79.5, 96.2)
     ax.set_yticks([80, 84, 88, 92, 96])
     ax.set_ylabel("Safe identification (%)")
@@ -262,8 +262,8 @@ def make_fig3():
         ("depth_2d",         "2D Depth"),
         ("dinov2_rgb",       "DINOv2-L"),
         ("rgbd_fusion",      "Early RGB-D"),
-        ("pointnet2_xyz",    "PointNet++"),
-        ("rgbd_late_fusion", "Late Fusion"),
+        ("pointnet2_xyz",    "Glance2Probe-3D"),
+        ("rgbd_late_fusion", "Glance2Probe-Fuse"),
     ]
     shifts = ["ood_appearance", "ood_geometry", "ood_viewpoint", "ood_depth_noise", "ood_combined"]
     s_lbls = ["Appear.", "Geom.", "Viewpt.", "Depth\nnoise", "Comb.\n(all 4)"]
@@ -340,7 +340,7 @@ def make_fig3():
     ax.set_yticklabels(["Appear.", "Geom.", "Viewpt.", "DNoise", "Comb."], fontsize=8.0)
     ax.set_xlim(-4.15, 5.15)
     ax.set_xticks([-2, 0, 2, 4])
-    ax.set_xlabel(r"Late Fusion $-$ PointNet++ (pp)")
+    ax.set_xlabel(r"G2P-Fuse $-$ G2P-3D (pp)")
     panel_title(ax, "c", "Modality complementarity")
     ax.grid(axis="x", color=C_GRID, linewidth=0.55, zorder=0)
 
@@ -456,14 +456,14 @@ def make_fig1():
     q_emp = d1["q_emp"]; q_pn2 = d1["q_pn2"]
     m_idx = np.arange(24)
     ax_pr.bar(m_idx, q_emp, width=0.72, color=C_TERRA, alpha=0.35, edgecolor="none", label="Blind prior", zorder=2)
-    ax_pr.bar(m_idx, q_pn2, width=0.58, color=C_NAVY, alpha=0.92, edgecolor="none", label="PointNet++", zorder=3)
-    ax_pr.set_xlim(-0.8, 23.8); ax_pr.set_ylim(0, 0.56)
+    ax_pr.bar(m_idx, q_pn2, width=0.58, color=C_NAVY, alpha=0.92, edgecolor="none", label="Glance2Probe-3D", zorder=3)
+    ax_pr.set_xlim(-0.8, 23.8); ax_pr.set_ylim(0, 0.62)
     ax_pr.set_xticks([0, 11, 23]); ax_pr.set_xticklabels(["1", "12", "24"], fontsize=7.2)
     ax_pr.set_yticks([0.0, 0.25, 0.50]); ax_pr.set_yticklabels(["0", ".25", ".5"], fontsize=7.2)
     ax_pr.set_xlabel("24 TCP modes", fontsize=7.5, labelpad=1)
     ax_pr.set_ylabel("Prior prob.", fontsize=7.5, labelpad=2)
-    ax_pr.text(14.5, 0.47, "97.8% on 3\ndoor modes", fontsize=7.0, color=C_NAVY, ha="center", va="bottom", linespacing=0.95)
-    ax_pr.legend(loc="upper left", frameon=False, fontsize=7.0, handlelength=0.9, labelspacing=0.15, borderaxespad=0.1)
+    ax_pr.text(23.8, 0.45, "97.8% on 3\ndoor modes", fontsize=6.7, color=C_NAVY, ha="right", va="bottom", linespacing=0.95)
+    ax_pr.legend(loc="upper left", frameon=False, fontsize=6.5, handlelength=0.85, handletextpad=0.35, labelspacing=0.14, borderaxespad=0.1)
 
     # Bottom spanning both sub-columns: REAL empirical Load + 117 ms Unload waveform!
     ax_w = fig.add_subplot(sub_b[1, :])
@@ -516,8 +516,8 @@ def make_fig1():
     # Subtle legend dots at top
     ax_c.scatter([60.0], [2.62], s=26, facecolor="white", edgecolor=C_TERRA, lw=1.3)
     ax_c.text(62.2, 2.62, "Blind / DINOv2-L", va="center", ha="left", fontsize=7.2, color=C_TERRA)
-    ax_c.scatter([84.5], [2.62], s=28, facecolor=C_NAVY, edgecolor=C_NAVY)
-    ax_c.text(86.7, 2.62, "3D / Late Fusion", va="center", ha="left", fontsize=7.2, color=C_NAVY)
+    ax_c.scatter([83.0], [2.62], s=28, facecolor=C_NAVY, edgecolor=C_NAVY)
+    ax_c.text(85.2, 2.62, "Glance2Probe", va="center", ha="left", fontsize=7.2, color=C_NAVY, fontweight="bold")
 
     ax_c.set_yticks(ys)
     ax_c.set_yticklabels([r[0] for r in rows], fontsize=7.7)
@@ -601,10 +601,10 @@ def make_fig4():
     # ------------------------------------------------------------------
     ax = fig.add_subplot(gs[0, 1])
     pols = [
-        ("Blind_Emp",     "Blind",      C_LGRAY),
-        ("DINOv2_RGB",    "DINOv2-L",   C_TERRA),
-        ("PointNet2_XYZ", "PointNet++", C_NAVY),
-        ("Oracle_Geo",    "Oracle†",    C_SLATE),
+        ("Blind_Emp",     "Blind",            C_LGRAY),
+        ("DINOv2_RGB",    "DINOv2-L\n(305M)", C_TERRA),
+        ("PointNet2_XYZ", "G2P-3D\n(0.66M)",  C_NAVY),
+        ("Oracle_Geo",    "Oracle†",          C_SLATE),
     ]
     px = np.arange(len(pols))
     ms, elo, ehi, cnts, r_fur, e_fur = [], [], [], [], [], []
@@ -636,13 +636,13 @@ def make_fig4():
     ax.grid(axis="y", color=C_GRID, linewidth=0.55, zorder=0)
 
     # Compact aligned 2-row Locked FUR micro-strip cleanly below x-axis ticks!
-    ax.text(-0.56, -0.22, "Rigid FUR:", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7.3, color=C_TEAL, fontweight="bold")
-    ax.text(-0.56, -0.33, "Elastic FUR:", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7.3, color=C_TERRA, fontweight="bold")
+    ax.text(-0.56, -0.28, "Rigid FUR:", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7.3, color=C_TEAL, fontweight="bold")
+    ax.text(-0.56, -0.39, "Elastic FUR:", transform=ax.get_xaxis_transform(), ha="right", va="center", fontsize=7.3, color=C_TERRA, fontweight="bold")
     for xi, rf, ef in zip(px, r_fur, e_fur):
-        ax.text(xi, -0.22, f"{rf}/30", transform=ax.get_xaxis_transform(), ha="center", va="center", fontsize=7.4, color=C_TEAL)
+        ax.text(xi, -0.28, f"{rf}/30", transform=ax.get_xaxis_transform(), ha="center", va="center", fontsize=7.4, color=C_TEAL)
         ef_s = f"{ef}/30*" if xi >= 2 else f"{ef}/30"
-        ax.text(xi, -0.33, ef_s, transform=ax.get_xaxis_transform(), ha="center", va="center", fontsize=7.4, color=C_TERRA, fontweight="bold")
-    ax.text(1.5, -0.43, "*3/6 false unlocks on offset-door elastic locks", transform=ax.get_xaxis_transform(),
+        ax.text(xi, -0.39, ef_s, transform=ax.get_xaxis_transform(), ha="center", va="center", fontsize=7.4, color=C_TERRA, fontweight="bold")
+    ax.text(1.5, -0.49, "*3/6 false unlocks on offset-door elastic locks", transform=ax.get_xaxis_transform(),
             ha="center", va="center", fontsize=6.9, color=C_SUB, style="italic")
 
     # ------------------------------------------------------------------
