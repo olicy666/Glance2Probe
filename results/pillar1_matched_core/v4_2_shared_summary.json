@@ -1,0 +1,2287 @@
+{
+  "version": "matched_core_v4_2",
+  "coverage_mode": "shared",
+  "mu_rail": 0.35,
+  "n_envs": 360,
+  "n_test": 1440,
+  "num_modes": 24,
+  "num_hyp": 73,
+  "num_actions": 37,
+  "num_calib_batches": 8,
+  "num_val_batches": 2,
+  "num_risk_calib_batches": 6,
+  "n_risk_calib_locked": 1123,
+  "regression_batch_indep_max_diff": 0.0,
+  "conditional_freq_audit": {
+    "by_family_rot": {
+      "Drawer": {
+        "rot0": {
+          "+Y": 36,
+          "-Y": 36
+        }
+      },
+      "Slider": {
+        "rot0": {
+          "+X": 36,
+          "-X": 36
+        }
+      },
+      "OffsetDoor": {
+        "rot0": {
+          "+Y": 24,
+          "Door0_L": 24,
+          "Door0_R": 24
+        }
+      },
+      "RotaryKnob": {
+        "rot0": {
+          "-Y": 24,
+          "+Ry": 24,
+          "-Ry": 24
+        }
+      },
+      "PushLatch": {
+        "rot0": {
+          "-Y": 24,
+          "+Z": 24,
+          "+Rx": 24
+        }
+      }
+    },
+    "marginal_counts": {
+      "+X": 36,
+      "-X": 36,
+      "+Y": 60,
+      "-Y": 84,
+      "+Z": 24,
+      "-Z": 0,
+      "+Rx": 24,
+      "-Rx": 0,
+      "+Ry": 24,
+      "-Ry": 24,
+      "+Rz": 0,
+      "-Rz": 0,
+      "Door0_L": 24,
+      "Door0_R": 24,
+      "Door1_L": 0,
+      "Door1_R": 0,
+      "Door2_L": 0,
+      "Door2_R": 0,
+      "Door3_L": 0,
+      "Door3_R": 0,
+      "Door4_L": 0,
+      "Door4_R": 0,
+      "Door5_L": 0,
+      "Door5_R": 0
+    }
+  },
+  "calib_action_coverage": {
+    "GENTLE_0": 1306,
+    "GENTLE_1": 1341,
+    "GENTLE_2": 2422,
+    "GENTLE_3": 2587,
+    "GENTLE_4": 1040,
+    "GENTLE_5": 386,
+    "GENTLE_6": 1008,
+    "GENTLE_7": 380,
+    "GENTLE_8": 985,
+    "GENTLE_9": 1022,
+    "GENTLE_10": 356,
+    "GENTLE_11": 356,
+    "FIRM_0": 2322,
+    "FIRM_1": 2235,
+    "FIRM_2": 4815,
+    "FIRM_3": 4813,
+    "FIRM_4": 1568,
+    "FIRM_5": 374,
+    "FIRM_6": 1680,
+    "FIRM_7": 347,
+    "FIRM_8": 1643,
+    "FIRM_9": 1655,
+    "FIRM_10": 398,
+    "FIRM_11": 338,
+    "TD_0_L": 1445,
+    "TD_0_R": 1416,
+    "TD_1_L": 357,
+    "TD_1_R": 381,
+    "TD_2_L": 371,
+    "TD_2_R": 396,
+    "TD_3_L": 370,
+    "TD_3_R": 374,
+    "TD_4_L": 368,
+    "TD_4_R": 356,
+    "TD_5_L": 353,
+    "TD_5_R": 393,
+    "UNLOAD": 12546
+  },
+  "twin_unload_vs_hold_audit": {
+    "n_twins_eval": 740,
+    "stage1_paired_noise": true,
+    "Load_Disp_Only": {
+      "auroc": 0.5839,
+      "acc": 0.5595,
+      "false_unlock_rate": 0.7247
+    },
+    "Load_Full_FT": {
+      "auroc": 0.9998,
+      "acc": 0.9932,
+      "false_unlock_rate": 0.014
+    },
+    "Load_Plus_EqualHold": {
+      "auroc": 1.0,
+      "acc": 0.9959,
+      "false_unlock_rate": 0.0084
+    },
+    "Load_Plus_Unload": {
+      "auroc": 0.9998,
+      "acc": 0.9905,
+      "false_unlock_rate": 0.0112
+    }
+  },
+  "b3_ensemble_stats": {
+    "split_unit": "episode",
+    "n_episodes_train": 2448,
+    "n_episodes_heldout": 432,
+    "n_transitions_total": 54503,
+    "n_train": 46356,
+    "n_heldout": 8147,
+    "heldout_nll": -2.169,
+    "z_cov_1sigma": 0.9,
+    "z_cov_2sigma": 0.9867,
+    "calibrated_beta": 0.3,
+    "train_time_s": 15.1,
+    "single_step_beta": 0.45,
+    "multistep_val_beta_sweep": {
+      "0.1": {
+        "val_nll": 0.1956,
+        "val_ece": 0.0856,
+        "val_acc": 0.9597,
+        "val_rigid_fur": 0.0,
+        "val_highres_rec": 0.8935,
+        "obj": 0.0616
+      },
+      "0.15": {
+        "val_nll": 0.1504,
+        "val_ece": 0.0655,
+        "val_acc": 0.9681,
+        "val_rigid_fur": 0.0,
+        "val_highres_rec": 0.9112,
+        "obj": 0.0137
+      },
+      "0.2": {
+        "val_nll": 0.1295,
+        "val_ece": 0.0531,
+        "val_acc": 0.9688,
+        "val_rigid_fur": 0.0,
+        "val_highres_rec": 0.9024,
+        "obj": -0.0059
+      },
+      "0.25": {
+        "val_nll": 0.1227,
+        "val_ece": 0.0341,
+        "val_acc": 0.9701,
+        "val_rigid_fur": 0.0,
+        "val_highres_rec": 0.9024,
+        "obj": -0.0127
+      },
+      "0.3": {
+        "val_nll": 0.1144,
+        "val_ece": 0.024,
+        "val_acc": 0.9701,
+        "val_rigid_fur": 0.0,
+        "val_highres_rec": 0.8994,
+        "obj": -0.0205
+      },
+      "0.35": {
+        "val_nll": 0.122,
+        "val_ece": 0.0197,
+        "val_acc": 0.9667,
+        "val_rigid_fur": 0.0,
+        "val_highres_rec": 0.8846,
+        "obj": -0.0107
+      },
+      "0.45": {
+        "val_nll": 0.1263,
+        "val_ece": 0.0153,
+        "val_acc": 0.9674,
+        "val_rigid_fur": 0.0,
+        "val_highres_rec": 0.8846,
+        "obj": -0.0064
+      }
+    },
+    "loaded_from_frozen_ckpt": "/media/hznu-303/sde/xfy/roborookie_ws/bicontact_v2/active_b1/results_b1_1_v4_2/b3_ensemble_v4_2_frozen.pt"
+  },
+  "emp_mode_freq": [
+    0.1,
+    0.1,
+    0.16667,
+    0.23333,
+    0.06667,
+    0.0,
+    0.06667,
+    0.0,
+    0.06667,
+    0.06667,
+    0.0,
+    0.0,
+    0.06667,
+    0.06667,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "frozen_fam_recipes": {
+    "B_Tight_450ms": {
+      "Drawer": "firm_only",
+      "Slider": "firm_only",
+      "OffsetDoor": "firm_td_unload",
+      "RotaryKnob": "firm_only",
+      "PushLatch": "gentle_gentle_unload"
+    },
+    "B_Main_650ms": {
+      "Drawer": "firm_unload",
+      "Slider": "firm_unload",
+      "OffsetDoor": "firm_td_unload",
+      "RotaryKnob": "firm_only",
+      "PushLatch": "firm_only"
+    },
+    "B_Mid_900ms": {
+      "Drawer": "firm_unload",
+      "Slider": "firm_unload",
+      "OffsetDoor": "firm_unload",
+      "RotaryKnob": "firm_unload",
+      "PushLatch": "firm_only"
+    },
+    "B_Loose_1400ms": {
+      "Drawer": "firm_unload",
+      "Slider": "firm_unload",
+      "OffsetDoor": "firm_unload",
+      "RotaryKnob": "firm_unload",
+      "PushLatch": "firm_unload"
+    }
+  },
+  "frozen_blind_recipes": {
+    "B_Tight_450ms": "firm_firm",
+    "B_Main_650ms": "firm_unload",
+    "B_Mid_900ms": "firm_firm",
+    "B_Loose_1400ms": "firm_firm"
+  },
+  "frozen_best_blind": {
+    "B_Tight_450ms": "Blind_Emp_Opt",
+    "B_Main_650ms": "Blind_Emp_Plan",
+    "B_Mid_900ms": "Blind_Emp_Opt",
+    "B_Loose_1400ms": "Blind_Emp_Plan"
+  },
+  "budgets": {
+    "B_Tight_450ms": {
+      "T_max_ms": 450.0,
+      "J_max_Ns": 7.5,
+      "results": {
+        "Geo_Plan_2Step": {
+          "success": 0.8562,
+          "ci95_slot_clustered": [
+            0.8326,
+            0.8792
+          ],
+          "ci95_episode": [
+            0.8375,
+            0.8743
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -0.0931,
+          "false_unlock_rate": 0.0095,
+          "unlocked_recall": 0.7155,
+          "target_nll": 0.3762,
+          "target_ece": 0.0275,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00267,
+            "test_fur": 0.00814,
+            "unlk_rec": 0.707,
+            "unlock_coverage": 0.3493,
+            "acc": 0.8528
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00267,
+            "test_fur": 0.00814,
+            "unlk_rec": 0.707,
+            "unlock_coverage": 0.3493,
+            "acc": 0.8528
+          },
+          "mean_time_ms": 386.1,
+          "mean_imp_gen_Ns": 5.033,
+          "mean_imp_lin_Ns": 4.783,
+          "mean_imp_ang_Nms": 0.076,
+          "mean_work_J": 0.112,
+          "first_action_top6": {
+            "FIRM_3": 0.39,
+            "FIRM_2": 0.2,
+            "GENTLE_0": 0.199,
+            "GENTLE_2": 0.199,
+            "GENTLE_8": 0.005,
+            "TD_1_R": 0.005
+          },
+          "by_family": {
+            "Drawer": 0.9028,
+            "Slider": 0.9201,
+            "OffsetDoor": 0.9271,
+            "RotaryKnob": 0.7708,
+            "PushLatch": 0.7604
+          },
+          "by_regime": {
+            "Free": 0.8621,
+            "HighRes": 0.5718,
+            "ElasticLk": 0.9814,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.8906
+        },
+        "Geo_Opt_NonAdaptive": {
+          "success": 0.85,
+          "ci95_slot_clustered": [
+            0.8299,
+            0.8709
+          ],
+          "ci95_episode": [
+            0.8313,
+            0.8681
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0583,
+          "unlocked_recall": 0.7539,
+          "target_nll": 0.4532,
+          "target_ece": 0.0765,
+          "risk_ctrl_fur1": {
+            "tau": 0.7533693909645082,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.01221,
+            "unlk_rec": 0.6515,
+            "unlock_coverage": 0.3243,
+            "acc": 0.8236
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5271818637847902,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.04898,
+            "test_fur": 0.0502,
+            "unlk_rec": 0.7411,
+            "unlock_coverage": 0.3882,
+            "acc": 0.8479
+          },
+          "mean_time_ms": 361.2,
+          "mean_imp_gen_Ns": 5.593,
+          "mean_imp_lin_Ns": 4.474,
+          "mean_imp_ang_Nms": 0.195,
+          "mean_work_J": 0.13,
+          "first_action_top6": {
+            "FIRM_2": 0.299,
+            "FIRM_3": 0.162,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_9": 0.071,
+            "GENTLE_3": 0.07
+          },
+          "by_family": {
+            "Drawer": 0.9167,
+            "Slider": 0.8958,
+            "OffsetDoor": 0.9306,
+            "RotaryKnob": 0.75,
+            "PushLatch": 0.7569
+          },
+          "by_regime": {
+            "Free": 0.9138,
+            "HighRes": 0.5972,
+            "ElasticLk": 0.8883,
+            "RigidLk": 0.9972
+          },
+          "hinged_doors_only": 0.8958
+        },
+        "Geo_Fixed_Ramp": {
+          "success": 0.809,
+          "ci95_slot_clustered": [
+            0.7868,
+            0.8313
+          ],
+          "ci95_episode": [
+            0.7875,
+            0.8292
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0516,
+          "unlocked_recall": 0.6629,
+          "target_nll": 0.5332,
+          "target_ece": 0.0871,
+          "risk_ctrl_fur1": {
+            "tau": 0.7533693909645082,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.01221,
+            "unlk_rec": 0.5818,
+            "unlock_coverage": 0.2903,
+            "acc": 0.7896
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.04007,
+            "test_fur": 0.04885,
+            "unlk_rec": 0.6558,
+            "unlock_coverage": 0.3458,
+            "acc": 0.8069
+          },
+          "mean_time_ms": 369.6,
+          "mean_imp_gen_Ns": 6.712,
+          "mean_imp_lin_Ns": 4.549,
+          "mean_imp_ang_Nms": 0.351,
+          "mean_work_J": 0.145,
+          "first_action_top6": {
+            "FIRM_3": 0.232,
+            "FIRM_2": 0.16,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_10": 0.074,
+            "FIRM_9": 0.071
+          },
+          "by_family": {
+            "Drawer": 0.9167,
+            "Slider": 0.8958,
+            "OffsetDoor": 0.7465,
+            "RotaryKnob": 0.75,
+            "PushLatch": 0.7361
+          },
+          "by_regime": {
+            "Free": 0.8075,
+            "HighRes": 0.5211,
+            "ElasticLk": 0.8989,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.7656
+        },
+        "Blind_Emp_Plan": {
+          "success": 0.6312,
+          "ci95_slot_clustered": [
+            0.5993,
+            0.6625
+          ],
+          "ci95_episode": [
+            0.6062,
+            0.6562
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -0.0368,
+          "false_unlock_rate": 0.0231,
+          "unlocked_recall": 0.2688,
+          "target_nll": 1.3111,
+          "target_ece": 0.0416,
+          "risk_ctrl_fur1": {
+            "tau": 0.574850618839264,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.00814,
+            "unlk_rec": 0.2646,
+            "unlock_coverage": 0.1333,
+            "acc": 0.6368
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.01692,
+            "test_fur": 0.019,
+            "unlk_rec": 0.266,
+            "unlock_coverage": 0.1403,
+            "acc": 0.6319
+          },
+          "mean_time_ms": 362.6,
+          "mean_imp_gen_Ns": 6.343,
+          "mean_imp_lin_Ns": 5.62,
+          "mean_imp_ang_Nms": 0.219,
+          "mean_work_J": 0.053,
+          "first_action_top6": {
+            "FIRM_3": 0.961,
+            "GENTLE_3": 0.039
+          },
+          "by_family": {
+            "Drawer": 0.7639,
+            "Slider": 0.5486,
+            "OffsetDoor": 0.4896,
+            "RotaryKnob": 0.7014,
+            "PushLatch": 0.6528
+          },
+          "by_regime": {
+            "Free": 0.2845,
+            "HighRes": 0.2535,
+            "ElasticLk": 0.9548,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.5104
+        },
+        "Blind_Emp_Opt": {
+          "success": 0.7194,
+          "ci95_slot_clustered": [
+            0.6896,
+            0.7472
+          ],
+          "ci95_episode": [
+            0.6958,
+            0.7417
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0434,
+          "unlocked_recall": 0.4708,
+          "target_nll": 1.0651,
+          "target_ece": 0.0594,
+          "risk_ctrl_fur1": {
+            "tau": 0.7872033715248109,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.00543,
+            "unlk_rec": 0.3257,
+            "unlock_coverage": 0.1618,
+            "acc": 0.6681
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0463,
+            "test_fur": 0.04342,
+            "unlk_rec": 0.4609,
+            "unlock_coverage": 0.25,
+            "acc": 0.7146
+          },
+          "mean_time_ms": 384.5,
+          "mean_imp_gen_Ns": 6.849,
+          "mean_imp_lin_Ns": 6.824,
+          "mean_imp_ang_Nms": 0.033,
+          "mean_work_J": 0.092,
+          "first_action_top6": {
+            "FIRM_2": 1.0
+          },
+          "by_family": {
+            "Drawer": 0.9167,
+            "Slider": 0.5451,
+            "OffsetDoor": 0.8854,
+            "RotaryKnob": 0.6458,
+            "PushLatch": 0.6042
+          },
+          "by_regime": {
+            "Free": 0.523,
+            "HighRes": 0.4197,
+            "ElasticLk": 0.9149,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.8281
+        },
+        "Geo_Shuffled_Plan": {
+          "success": 0.5972,
+          "ci95_slot_clustered": [
+            0.5708,
+            0.6243
+          ],
+          "ci95_episode": [
+            0.5729,
+            0.6222
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -0.0,
+          "false_unlock_rate": 0.0,
+          "unlocked_recall": 0.175,
+          "target_nll": 2.2889,
+          "target_ece": 0.1444,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.175,
+            "unlock_coverage": 0.0868,
+            "acc": 0.5972
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.175,
+            "unlock_coverage": 0.0868,
+            "acc": 0.5972
+          },
+          "mean_time_ms": 426.8,
+          "mean_imp_gen_Ns": 5.8,
+          "mean_imp_lin_Ns": 5.487,
+          "mean_imp_ang_Nms": 0.085,
+          "mean_work_J": 0.033,
+          "first_action_top6": {
+            "FIRM_3": 0.39,
+            "GENTLE_0": 0.199,
+            "FIRM_2": 0.197,
+            "GENTLE_2": 0.195,
+            "GENTLE_8": 0.008,
+            "TD_1_R": 0.006
+          },
+          "by_family": {
+            "Drawer": 0.6979,
+            "Slider": 0.559,
+            "OffsetDoor": 0.5312,
+            "RotaryKnob": 0.6076,
+            "PushLatch": 0.5903
+          },
+          "by_regime": {
+            "Free": 0.1724,
+            "HighRes": 0.1775,
+            "ElasticLk": 1.0,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.526
+        },
+        "Blind_Cont_Adm6D": {
+          "success": 0.5111,
+          "ci95_slot_clustered": [
+            0.4861,
+            0.5368
+          ],
+          "ci95_episode": [
+            0.4861,
+            0.5368
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0543,
+          "unlocked_recall": 0.0555,
+          "target_nll": 12.8326,
+          "target_ece": 0.4355,
+          "risk_ctrl_fur1": {
+            "tau": 0.8999999761581422,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.0,
+            "unlock_coverage": 0.0,
+            "acc": 0.5118
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.8999999761581422,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.0,
+            "unlock_coverage": 0.0,
+            "acc": 0.5118
+          },
+          "mean_time_ms": 397.4,
+          "mean_imp_gen_Ns": 6.765,
+          "mean_imp_lin_Ns": 2.126,
+          "mean_imp_ang_Nms": 0.795,
+          "mean_work_J": 0.012,
+          "first_action_top6": {},
+          "by_family": {
+            "Drawer": 0.4757,
+            "Slider": 0.5208,
+            "OffsetDoor": 0.4722,
+            "RotaryKnob": 0.559,
+            "PushLatch": 0.5278
+          },
+          "by_regime": {
+            "Free": 0.0977,
+            "HighRes": 0.0141,
+            "ElasticLk": 0.9043,
+            "RigidLk": 0.9889
+          },
+          "hinged_doors_only": 0.5052
+        }
+      },
+      "paired_diffs": {
+        "GeoPlan_vs_BestBlind": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            13.68,
+            11.11,
+            16.39
+          ]
+        },
+        "GeoOpt_vs_BlindOpt": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            13.06,
+            10.42,
+            15.9
+          ]
+        },
+        "GeoPlan_vs_BlindPlan": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            22.5,
+            19.79,
+            25.42
+          ]
+        },
+        "GeoPlan_vs_GeoOpt": {
+          "other": "Geo_Opt_NonAdaptive",
+          "pp_slot_ci": [
+            0.62,
+            -1.81,
+            2.92
+          ]
+        },
+        "GeoPlan_vs_FixedRamp": {
+          "other": "Geo_Fixed_Ramp",
+          "pp_slot_ci": [
+            4.72,
+            1.88,
+            7.5
+          ]
+        },
+        "GeoPlan_vs_Shuffled": {
+          "other": "Geo_Shuffled_Plan",
+          "pp_slot_ci": [
+            25.9,
+            23.26,
+            28.61
+          ]
+        },
+        "HingedOnly_vs_BestBlind": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            6.25,
+            2.08,
+            9.9
+          ]
+        }
+      }
+    },
+    "B_Main_650ms": {
+      "T_max_ms": 650.0,
+      "J_max_Ns": 10.5,
+      "results": {
+        "Geo_Plan_2Step": {
+          "success": 0.9354,
+          "ci95_slot_clustered": [
+            0.9174,
+            0.9514
+          ],
+          "ci95_episode": [
+            0.9222,
+            0.9472
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0244,
+          "unlocked_recall": 0.8933,
+          "target_nll": 0.1778,
+          "target_ece": 0.018,
+          "risk_ctrl_fur1": {
+            "tau": 0.5288612842559816,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.019,
+            "unlk_rec": 0.8933,
+            "unlock_coverage": 0.4465,
+            "acc": 0.9382
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0187,
+            "test_fur": 0.02307,
+            "unlk_rec": 0.8933,
+            "unlock_coverage": 0.4486,
+            "acc": 0.9361
+          },
+          "mean_time_ms": 470.3,
+          "mean_imp_gen_Ns": 7.313,
+          "mean_imp_lin_Ns": 5.34,
+          "mean_imp_ang_Nms": 0.342,
+          "mean_work_J": 0.165,
+          "first_action_top6": {
+            "FIRM_2": 0.4,
+            "FIRM_0": 0.2,
+            "FIRM_9": 0.2,
+            "FIRM_6": 0.179,
+            "TD_1_R": 0.021
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 1.0,
+            "OffsetDoor": 0.9514,
+            "RotaryKnob": 0.8576,
+            "PushLatch": 0.8681
+          },
+          "by_regime": {
+            "Free": 0.9454,
+            "HighRes": 0.8423,
+            "ElasticLk": 0.9521,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.9271
+        },
+        "Geo_Opt_NonAdaptive": {
+          "success": 0.9215,
+          "ci95_slot_clustered": [
+            0.9049,
+            0.9375
+          ],
+          "ci95_episode": [
+            0.9069,
+            0.9354
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0041,
+          "unlocked_recall": 0.8435,
+          "target_nll": 0.2112,
+          "target_ece": 0.0339,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00801,
+            "test_fur": 0.00407,
+            "unlk_rec": 0.8435,
+            "unlock_coverage": 0.4146,
+            "acc": 0.9215
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00801,
+            "test_fur": 0.00407,
+            "unlk_rec": 0.8435,
+            "unlock_coverage": 0.4146,
+            "acc": 0.9215
+          },
+          "mean_time_ms": 478.6,
+          "mean_imp_gen_Ns": 7.784,
+          "mean_imp_lin_Ns": 5.986,
+          "mean_imp_ang_Nms": 0.327,
+          "mean_work_J": 0.181,
+          "first_action_top6": {
+            "FIRM_2": 0.299,
+            "FIRM_3": 0.232,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_9": 0.071,
+            "FIRM_4": 0.07
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 1.0,
+            "OffsetDoor": 0.9583,
+            "RotaryKnob": 0.8333,
+            "PushLatch": 0.816
+          },
+          "by_regime": {
+            "Free": 0.8851,
+            "HighRes": 0.8028,
+            "ElasticLk": 0.992,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.9375
+        },
+        "Geo_Fixed_Ramp": {
+          "success": 0.8785,
+          "ci95_slot_clustered": [
+            0.8618,
+            0.8965
+          ],
+          "ci95_episode": [
+            0.8618,
+            0.8952
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0611,
+          "unlocked_recall": 0.8151,
+          "target_nll": 0.3247,
+          "target_ece": 0.0688,
+          "risk_ctrl_fur1": {
+            "tau": 0.7702624201774598,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.00814,
+            "unlk_rec": 0.7084,
+            "unlock_coverage": 0.35,
+            "acc": 0.8535
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.04274,
+            "test_fur": 0.0597,
+            "unlk_rec": 0.8094,
+            "unlock_coverage": 0.4292,
+            "acc": 0.8764
+          },
+          "mean_time_ms": 441.0,
+          "mean_imp_gen_Ns": 8.105,
+          "mean_imp_lin_Ns": 5.374,
+          "mean_imp_ang_Nms": 0.453,
+          "mean_work_J": 0.173,
+          "first_action_top6": {
+            "FIRM_3": 0.232,
+            "FIRM_2": 0.16,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_10": 0.074,
+            "FIRM_9": 0.071
+          },
+          "by_family": {
+            "Drawer": 0.9479,
+            "Slider": 0.9479,
+            "OffsetDoor": 0.8472,
+            "RotaryKnob": 0.8333,
+            "PushLatch": 0.816
+          },
+          "by_regime": {
+            "Free": 0.8822,
+            "HighRes": 0.7493,
+            "ElasticLk": 0.8803,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.8385
+        },
+        "Blind_Emp_Plan": {
+          "success": 0.7778,
+          "ci95_slot_clustered": [
+            0.7486,
+            0.8056
+          ],
+          "ci95_episode": [
+            0.7569,
+            0.7993
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -0.1668,
+          "false_unlock_rate": 0.0068,
+          "unlocked_recall": 0.5519,
+          "target_nll": 0.8324,
+          "target_ece": 0.0238,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00356,
+            "test_fur": 0.00678,
+            "unlk_rec": 0.5462,
+            "unlock_coverage": 0.2736,
+            "acc": 0.775
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00356,
+            "test_fur": 0.00678,
+            "unlk_rec": 0.5462,
+            "unlock_coverage": 0.2736,
+            "acc": 0.775
+          },
+          "mean_time_ms": 548.6,
+          "mean_imp_gen_Ns": 8.452,
+          "mean_imp_lin_Ns": 8.169,
+          "mean_imp_ang_Nms": 0.1,
+          "mean_work_J": 0.095,
+          "first_action_top6": {
+            "FIRM_3": 1.0
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 0.6076,
+            "OffsetDoor": 0.8958,
+            "RotaryKnob": 0.7153,
+            "PushLatch": 0.6701
+          },
+          "by_regime": {
+            "Free": 0.592,
+            "HighRes": 0.5127,
+            "ElasticLk": 0.9867,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.8438
+        },
+        "Blind_Emp_Opt": {
+          "success": 0.7674,
+          "ci95_slot_clustered": [
+            0.7375,
+            0.7958
+          ],
+          "ci95_episode": [
+            0.7458,
+            0.7889
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -0.3642,
+          "false_unlock_rate": 0.0,
+          "unlocked_recall": 0.5235,
+          "target_nll": 0.8781,
+          "target_ece": 0.0283,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.522,
+            "unlock_coverage": 0.2576,
+            "acc": 0.7667
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.522,
+            "unlock_coverage": 0.2576,
+            "acc": 0.7667
+          },
+          "mean_time_ms": 571.7,
+          "mean_imp_gen_Ns": 8.532,
+          "mean_imp_lin_Ns": 8.499,
+          "mean_imp_ang_Nms": 0.043,
+          "mean_work_J": 0.115,
+          "first_action_top6": {
+            "FIRM_2": 1.0
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 0.5451,
+            "OffsetDoor": 0.9167,
+            "RotaryKnob": 0.7083,
+            "PushLatch": 0.6667
+          },
+          "by_regime": {
+            "Free": 0.5316,
+            "HighRes": 0.5155,
+            "ElasticLk": 1.0,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.875
+        },
+        "Geo_Shuffled_Plan": {
+          "success": 0.6201,
+          "ci95_slot_clustered": [
+            0.5938,
+            0.6465
+          ],
+          "ci95_episode": [
+            0.5951,
+            0.6444
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0054,
+          "unlocked_recall": 0.2276,
+          "target_nll": 1.9989,
+          "target_ece": 0.2375,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00534,
+            "test_fur": 0.00543,
+            "unlk_rec": 0.2248,
+            "unlock_coverage": 0.1139,
+            "acc": 0.6188
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00534,
+            "test_fur": 0.00543,
+            "unlk_rec": 0.2248,
+            "unlock_coverage": 0.1139,
+            "acc": 0.6188
+          },
+          "mean_time_ms": 597.2,
+          "mean_imp_gen_Ns": 9.531,
+          "mean_imp_lin_Ns": 7.299,
+          "mean_imp_ang_Nms": 0.406,
+          "mean_work_J": 0.035,
+          "first_action_top6": {
+            "FIRM_2": 0.395,
+            "FIRM_0": 0.201,
+            "FIRM_9": 0.195,
+            "FIRM_6": 0.174,
+            "TD_1_R": 0.035
+          },
+          "by_family": {
+            "Drawer": 0.691,
+            "Slider": 0.5556,
+            "OffsetDoor": 0.5972,
+            "RotaryKnob": 0.6285,
+            "PushLatch": 0.6285
+          },
+          "by_regime": {
+            "Free": 0.2529,
+            "HighRes": 0.2028,
+            "ElasticLk": 0.9894,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.5833
+        },
+        "Blind_Cont_Adm6D": {
+          "success": 0.5361,
+          "ci95_slot_clustered": [
+            0.5104,
+            0.5611
+          ],
+          "ci95_episode": [
+            0.5125,
+            0.5618
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0407,
+          "unlocked_recall": 0.0925,
+          "target_nll": 12.32,
+          "target_ece": 0.4095,
+          "risk_ctrl_fur1": {
+            "tau": 0.8999999761581422,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.0,
+            "unlock_coverage": 0.0,
+            "acc": 0.5118
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.03562,
+            "test_fur": 0.04071,
+            "unlk_rec": 0.0925,
+            "unlock_coverage": 0.0875,
+            "acc": 0.5361
+          },
+          "mean_time_ms": 490.7,
+          "mean_imp_gen_Ns": 9.487,
+          "mean_imp_lin_Ns": 2.89,
+          "mean_imp_ang_Nms": 1.129,
+          "mean_work_J": 0.016,
+          "first_action_top6": {},
+          "by_family": {
+            "Drawer": 0.5069,
+            "Slider": 0.5417,
+            "OffsetDoor": 0.5069,
+            "RotaryKnob": 0.5903,
+            "PushLatch": 0.5347
+          },
+          "by_regime": {
+            "Free": 0.1494,
+            "HighRes": 0.0366,
+            "ElasticLk": 0.9255,
+            "RigidLk": 0.9945
+          },
+          "hinged_doors_only": 0.5208
+        }
+      },
+      "paired_diffs": {
+        "GeoPlan_vs_BestBlind": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            15.76,
+            12.92,
+            18.61
+          ]
+        },
+        "GeoOpt_vs_BlindOpt": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            15.42,
+            12.85,
+            18.19
+          ]
+        },
+        "GeoPlan_vs_BlindPlan": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            15.76,
+            12.92,
+            18.61
+          ]
+        },
+        "GeoPlan_vs_GeoOpt": {
+          "other": "Geo_Opt_NonAdaptive",
+          "pp_slot_ci": [
+            1.39,
+            -0.56,
+            3.19
+          ]
+        },
+        "GeoPlan_vs_FixedRamp": {
+          "other": "Geo_Fixed_Ramp",
+          "pp_slot_ci": [
+            5.69,
+            3.54,
+            7.71
+          ]
+        },
+        "GeoPlan_vs_Shuffled": {
+          "other": "Geo_Shuffled_Plan",
+          "pp_slot_ci": [
+            31.53,
+            28.61,
+            34.38
+          ]
+        },
+        "HingedOnly_vs_BestBlind": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            8.33,
+            4.69,
+            12.5
+          ]
+        }
+      }
+    },
+    "B_Mid_900ms": {
+      "T_max_ms": 900.0,
+      "J_max_Ns": 15.0,
+      "results": {
+        "Geo_Plan_2Step": {
+          "success": 0.9917,
+          "ci95_slot_clustered": [
+            0.9854,
+            0.9965
+          ],
+          "ci95_episode": [
+            0.9868,
+            0.9958
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0014,
+          "unlocked_recall": 0.9844,
+          "target_nll": 0.0587,
+          "target_ece": 0.0203,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.00136,
+            "unlk_rec": 0.9844,
+            "unlock_coverage": 0.4826,
+            "acc": 0.9917
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.00136,
+            "unlk_rec": 0.9844,
+            "unlock_coverage": 0.4826,
+            "acc": 0.9917
+          },
+          "mean_time_ms": 537.1,
+          "mean_imp_gen_Ns": 8.756,
+          "mean_imp_lin_Ns": 6.317,
+          "mean_imp_ang_Nms": 0.432,
+          "mean_work_J": 0.191,
+          "first_action_top6": {
+            "FIRM_2": 0.4,
+            "FIRM_0": 0.2,
+            "FIRM_9": 0.2,
+            "FIRM_6": 0.169,
+            "TD_1_R": 0.031
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 1.0,
+            "OffsetDoor": 0.9618,
+            "RotaryKnob": 1.0,
+            "PushLatch": 0.9965
+          },
+          "by_regime": {
+            "Free": 0.9971,
+            "HighRes": 0.9718,
+            "ElasticLk": 0.9973,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.9427
+        },
+        "Geo_Opt_NonAdaptive": {
+          "success": 0.9965,
+          "ci95_slot_clustered": [
+            0.9931,
+            0.9993
+          ],
+          "ci95_episode": [
+            0.9931,
+            0.9993
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -0.615,
+          "false_unlock_rate": 0.0,
+          "unlocked_recall": 0.9929,
+          "target_nll": 0.0621,
+          "target_ece": 0.0498,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00089,
+            "test_fur": 0.0,
+            "unlk_rec": 0.9915,
+            "unlock_coverage": 0.4854,
+            "acc": 0.9958
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00089,
+            "test_fur": 0.0,
+            "unlk_rec": 0.9915,
+            "unlock_coverage": 0.4854,
+            "acc": 0.9958
+          },
+          "mean_time_ms": 556.4,
+          "mean_imp_gen_Ns": 8.926,
+          "mean_imp_lin_Ns": 5.789,
+          "mean_imp_ang_Nms": 0.492,
+          "mean_work_J": 0.197,
+          "first_action_top6": {
+            "FIRM_3": 0.232,
+            "FIRM_2": 0.16,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_10": 0.074,
+            "FIRM_9": 0.071
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 1.0,
+            "OffsetDoor": 0.9861,
+            "RotaryKnob": 1.0,
+            "PushLatch": 0.9965
+          },
+          "by_regime": {
+            "Free": 1.0,
+            "HighRes": 0.9859,
+            "ElasticLk": 1.0,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.9792
+        },
+        "Geo_Fixed_Ramp": {
+          "success": 0.966,
+          "ci95_slot_clustered": [
+            0.9556,
+            0.975
+          ],
+          "ci95_episode": [
+            0.9556,
+            0.975
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -1.2845,
+          "false_unlock_rate": 0.0475,
+          "unlocked_recall": 0.9801,
+          "target_nll": 0.1624,
+          "target_ece": 0.0814,
+          "risk_ctrl_fur1": {
+            "tau": 0.785405457019806,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.00814,
+            "unlk_rec": 0.8506,
+            "unlock_coverage": 0.4201,
+            "acc": 0.9229
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.03651,
+            "test_fur": 0.04749,
+            "unlk_rec": 0.9772,
+            "unlock_coverage": 0.5042,
+            "acc": 0.9646
+          },
+          "mean_time_ms": 467.8,
+          "mean_imp_gen_Ns": 8.782,
+          "mean_imp_lin_Ns": 5.673,
+          "mean_imp_ang_Nms": 0.509,
+          "mean_work_J": 0.187,
+          "first_action_top6": {
+            "FIRM_3": 0.232,
+            "FIRM_2": 0.16,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_10": 0.074,
+            "FIRM_9": 0.071
+          },
+          "by_family": {
+            "Drawer": 0.9514,
+            "Slider": 0.9479,
+            "OffsetDoor": 0.9583,
+            "RotaryKnob": 0.9757,
+            "PushLatch": 0.9965
+          },
+          "by_regime": {
+            "Free": 1.0,
+            "HighRes": 0.9606,
+            "ElasticLk": 0.9069,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.9427
+        },
+        "Blind_Emp_Plan": {
+          "success": 0.8313,
+          "ci95_slot_clustered": [
+            0.8049,
+            0.8562
+          ],
+          "ci95_episode": [
+            0.8125,
+            0.8507
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0014,
+          "unlocked_recall": 0.6558,
+          "target_nll": 0.6412,
+          "target_ece": 0.0107,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00267,
+            "test_fur": 0.00136,
+            "unlk_rec": 0.6543,
+            "unlock_coverage": 0.3236,
+            "acc": 0.8306
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00267,
+            "test_fur": 0.00136,
+            "unlk_rec": 0.6543,
+            "unlock_coverage": 0.3236,
+            "acc": 0.8306
+          },
+          "mean_time_ms": 682.9,
+          "mean_imp_gen_Ns": 11.332,
+          "mean_imp_lin_Ns": 10.878,
+          "mean_imp_ang_Nms": 0.15,
+          "mean_work_J": 0.121,
+          "first_action_top6": {
+            "FIRM_3": 1.0
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 0.809,
+            "OffsetDoor": 0.9132,
+            "RotaryKnob": 0.7257,
+            "PushLatch": 0.7083
+          },
+          "by_regime": {
+            "Free": 0.7126,
+            "HighRes": 0.6,
+            "ElasticLk": 0.9973,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.8698
+        },
+        "Blind_Emp_Opt": {
+          "success": 0.8292,
+          "ci95_slot_clustered": [
+            0.8028,
+            0.8562
+          ],
+          "ci95_episode": [
+            0.8104,
+            0.8486
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0136,
+          "unlocked_recall": 0.6643,
+          "target_nll": 0.6803,
+          "target_ece": 0.0433,
+          "risk_ctrl_fur1": {
+            "tau": 0.5581718683242799,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.0095,
+            "unlk_rec": 0.6558,
+            "unlock_coverage": 0.3278,
+            "acc": 0.8271
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.01158,
+            "test_fur": 0.01357,
+            "unlk_rec": 0.6586,
+            "unlock_coverage": 0.334,
+            "acc": 0.8264
+          },
+          "mean_time_ms": 700.9,
+          "mean_imp_gen_Ns": 12.982,
+          "mean_imp_lin_Ns": 12.953,
+          "mean_imp_ang_Nms": 0.054,
+          "mean_work_J": 0.133,
+          "first_action_top6": {
+            "FIRM_2": 1.0
+          },
+          "by_family": {
+            "Drawer": 0.9965,
+            "Slider": 0.8785,
+            "OffsetDoor": 0.8958,
+            "RotaryKnob": 0.7083,
+            "PushLatch": 0.6667
+          },
+          "by_regime": {
+            "Free": 0.7299,
+            "HighRes": 0.6,
+            "ElasticLk": 0.9734,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.8438
+        },
+        "Geo_Shuffled_Plan": {
+          "success": 0.6896,
+          "ci95_slot_clustered": [
+            0.6611,
+            0.7174
+          ],
+          "ci95_episode": [
+            0.6653,
+            0.7125
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0109,
+          "unlocked_recall": 0.3755,
+          "target_nll": 1.6298,
+          "target_ece": 0.2371,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00267,
+            "test_fur": 0.0095,
+            "unlk_rec": 0.3698,
+            "unlock_coverage": 0.1882,
+            "acc": 0.6875
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00267,
+            "test_fur": 0.0095,
+            "unlk_rec": 0.3698,
+            "unlock_coverage": 0.1882,
+            "acc": 0.6875
+          },
+          "mean_time_ms": 783.8,
+          "mean_imp_gen_Ns": 13.259,
+          "mean_imp_lin_Ns": 10.14,
+          "mean_imp_ang_Nms": 0.594,
+          "mean_work_J": 0.062,
+          "first_action_top6": {
+            "FIRM_2": 0.395,
+            "FIRM_0": 0.201,
+            "FIRM_9": 0.195,
+            "FIRM_6": 0.182,
+            "TD_1_R": 0.027
+          },
+          "by_family": {
+            "Drawer": 0.8403,
+            "Slider": 0.566,
+            "OffsetDoor": 0.6979,
+            "RotaryKnob": 0.6806,
+            "PushLatch": 0.6632
+          },
+          "by_regime": {
+            "Free": 0.4339,
+            "HighRes": 0.3183,
+            "ElasticLk": 0.9787,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.6562
+        },
+        "Blind_Cont_Adm6D": {
+          "success": 0.5563,
+          "ci95_slot_clustered": [
+            0.5306,
+            0.5806
+          ],
+          "ci95_episode": [
+            0.5312,
+            0.5813
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0285,
+          "unlocked_recall": 0.1209,
+          "target_nll": 11.9236,
+          "target_ece": 0.3891,
+          "risk_ctrl_fur1": {
+            "tau": 0.8999999761581422,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.0,
+            "unlock_coverage": 0.0,
+            "acc": 0.5118
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.02404,
+            "test_fur": 0.02849,
+            "unlk_rec": 0.1209,
+            "unlock_coverage": 0.0931,
+            "acc": 0.5563
+          },
+          "mean_time_ms": 632.3,
+          "mean_imp_gen_Ns": 13.254,
+          "mean_imp_lin_Ns": 3.85,
+          "mean_imp_ang_Nms": 1.612,
+          "mean_work_J": 0.016,
+          "first_action_top6": {},
+          "by_family": {
+            "Drawer": 0.5243,
+            "Slider": 0.5764,
+            "OffsetDoor": 0.5312,
+            "RotaryKnob": 0.6111,
+            "PushLatch": 0.5382
+          },
+          "by_regime": {
+            "Free": 0.1925,
+            "HighRes": 0.0507,
+            "ElasticLk": 0.9548,
+            "RigidLk": 0.9889
+          },
+          "hinged_doors_only": 0.5729
+        }
+      },
+      "paired_diffs": {
+        "GeoPlan_vs_BestBlind": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            16.25,
+            13.54,
+            18.82
+          ]
+        },
+        "GeoOpt_vs_BlindOpt": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            16.74,
+            14.03,
+            19.38
+          ]
+        },
+        "GeoPlan_vs_BlindPlan": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            16.04,
+            13.54,
+            18.68
+          ]
+        },
+        "GeoPlan_vs_GeoOpt": {
+          "other": "Geo_Opt_NonAdaptive",
+          "pp_slot_ci": [
+            -0.49,
+            -1.11,
+            0.07
+          ]
+        },
+        "GeoPlan_vs_FixedRamp": {
+          "other": "Geo_Fixed_Ramp",
+          "pp_slot_ci": [
+            2.57,
+            1.46,
+            3.68
+          ]
+        },
+        "GeoPlan_vs_Shuffled": {
+          "other": "Geo_Shuffled_Plan",
+          "pp_slot_ci": [
+            30.21,
+            27.43,
+            33.06
+          ]
+        },
+        "HingedOnly_vs_BestBlind": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            9.9,
+            5.21,
+            15.1
+          ]
+        }
+      }
+    },
+    "B_Loose_1400ms": {
+      "T_max_ms": 1400.0,
+      "J_max_Ns": 24.0,
+      "results": {
+        "Geo_Plan_2Step": {
+          "success": 0.9924,
+          "ci95_slot_clustered": [
+            0.9861,
+            0.9972
+          ],
+          "ci95_episode": [
+            0.9875,
+            0.9965
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0,
+          "unlocked_recall": 0.9844,
+          "target_nll": 0.0476,
+          "target_ece": 0.0117,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00089,
+            "test_fur": 0.0,
+            "unlk_rec": 0.9844,
+            "unlock_coverage": 0.4819,
+            "acc": 0.9924
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00089,
+            "test_fur": 0.0,
+            "unlk_rec": 0.9844,
+            "unlock_coverage": 0.4819,
+            "acc": 0.9924
+          },
+          "mean_time_ms": 668.8,
+          "mean_imp_gen_Ns": 11.172,
+          "mean_imp_lin_Ns": 8.181,
+          "mean_imp_ang_Nms": 0.563,
+          "mean_work_J": 0.194,
+          "first_action_top6": {
+            "FIRM_2": 0.4,
+            "FIRM_0": 0.2,
+            "FIRM_9": 0.2,
+            "FIRM_6": 0.172,
+            "TD_1_R": 0.028
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 1.0,
+            "OffsetDoor": 0.9618,
+            "RotaryKnob": 1.0,
+            "PushLatch": 1.0
+          },
+          "by_regime": {
+            "Free": 1.0,
+            "HighRes": 0.969,
+            "ElasticLk": 1.0,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.9427
+        },
+        "Geo_Opt_NonAdaptive": {
+          "success": 1.0,
+          "ci95_slot_clustered": [
+            1.0,
+            1.0
+          ],
+          "ci95_episode": [
+            1.0,
+            1.0
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -8.9452,
+          "false_unlock_rate": 0.0,
+          "unlocked_recall": 1.0,
+          "target_nll": 0.0297,
+          "target_ece": 0.0282,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.9986,
+            "unlock_coverage": 0.4875,
+            "acc": 0.9993
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.9986,
+            "unlock_coverage": 0.4875,
+            "acc": 0.9993
+          },
+          "mean_time_ms": 609.5,
+          "mean_imp_gen_Ns": 9.002,
+          "mean_imp_lin_Ns": 5.787,
+          "mean_imp_ang_Nms": 0.492,
+          "mean_work_J": 0.204,
+          "first_action_top6": {
+            "FIRM_3": 0.232,
+            "FIRM_2": 0.16,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_10": 0.074,
+            "FIRM_9": 0.071
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 1.0,
+            "OffsetDoor": 1.0,
+            "RotaryKnob": 1.0,
+            "PushLatch": 1.0
+          },
+          "by_regime": {
+            "Free": 1.0,
+            "HighRes": 1.0,
+            "ElasticLk": 1.0,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 1.0
+        },
+        "Geo_Fixed_Ramp": {
+          "success": 0.9653,
+          "ci95_slot_clustered": [
+            0.9556,
+            0.9743
+          ],
+          "ci95_episode": [
+            0.9556,
+            0.9743
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": -10.2845,
+          "false_unlock_rate": 0.0502,
+          "unlocked_recall": 0.9815,
+          "target_nll": 0.1602,
+          "target_ece": 0.0798,
+          "risk_ctrl_fur1": {
+            "tau": 0.7696458101272584,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0089,
+            "test_fur": 0.00678,
+            "unlk_rec": 0.8563,
+            "unlock_coverage": 0.4222,
+            "acc": 0.9264
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.04096,
+            "test_fur": 0.0502,
+            "unlk_rec": 0.9787,
+            "unlock_coverage": 0.5056,
+            "acc": 0.9639
+          },
+          "mean_time_ms": 468.1,
+          "mean_imp_gen_Ns": 8.787,
+          "mean_imp_lin_Ns": 5.679,
+          "mean_imp_ang_Nms": 0.509,
+          "mean_work_J": 0.187,
+          "first_action_top6": {
+            "FIRM_3": 0.232,
+            "FIRM_2": 0.16,
+            "FIRM_0": 0.107,
+            "FIRM_1": 0.093,
+            "FIRM_10": 0.074,
+            "FIRM_9": 0.071
+          },
+          "by_family": {
+            "Drawer": 0.9514,
+            "Slider": 0.9514,
+            "OffsetDoor": 0.9583,
+            "RotaryKnob": 0.9688,
+            "PushLatch": 0.9965
+          },
+          "by_regime": {
+            "Free": 1.0,
+            "HighRes": 0.9634,
+            "ElasticLk": 0.9016,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.9375
+        },
+        "Blind_Emp_Plan": {
+          "success": 0.9035,
+          "ci95_slot_clustered": [
+            0.8826,
+            0.9229
+          ],
+          "ci95_episode": [
+            0.8875,
+            0.9187
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0041,
+          "unlocked_recall": 0.8065,
+          "target_nll": 0.38,
+          "target_ece": 0.0283,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00178,
+            "test_fur": 0.00407,
+            "unlk_rec": 0.8065,
+            "unlock_coverage": 0.3979,
+            "acc": 0.9035
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00178,
+            "test_fur": 0.00407,
+            "unlk_rec": 0.8065,
+            "unlock_coverage": 0.3979,
+            "acc": 0.9035
+          },
+          "mean_time_ms": 914.5,
+          "mean_imp_gen_Ns": 15.622,
+          "mean_imp_lin_Ns": 13.904,
+          "mean_imp_ang_Nms": 0.368,
+          "mean_work_J": 0.159,
+          "first_action_top6": {
+            "FIRM_3": 1.0
+          },
+          "by_family": {
+            "Drawer": 1.0,
+            "Slider": 1.0,
+            "OffsetDoor": 0.9167,
+            "RotaryKnob": 0.7778,
+            "PushLatch": 0.8229
+          },
+          "by_regime": {
+            "Free": 0.8707,
+            "HighRes": 0.7437,
+            "ElasticLk": 0.992,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.875
+        },
+        "Blind_Emp_Opt": {
+          "success": 0.9042,
+          "ci95_slot_clustered": [
+            0.8826,
+            0.9243
+          ],
+          "ci95_episode": [
+            0.8896,
+            0.9181
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0095,
+          "unlocked_recall": 0.8137,
+          "target_nll": 0.4044,
+          "target_ece": 0.0411,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00089,
+            "test_fur": 0.0095,
+            "unlk_rec": 0.8108,
+            "unlock_coverage": 0.4028,
+            "acc": 0.9028
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00089,
+            "test_fur": 0.0095,
+            "unlk_rec": 0.8108,
+            "unlock_coverage": 0.4028,
+            "acc": 0.9028
+          },
+          "mean_time_ms": 1020.6,
+          "mean_imp_gen_Ns": 19.374,
+          "mean_imp_lin_Ns": 14.344,
+          "mean_imp_ang_Nms": 0.822,
+          "mean_work_J": 0.166,
+          "first_action_top6": {
+            "FIRM_2": 1.0
+          },
+          "by_family": {
+            "Drawer": 0.9965,
+            "Slider": 1.0,
+            "OffsetDoor": 0.9167,
+            "RotaryKnob": 0.9097,
+            "PushLatch": 0.6979
+          },
+          "by_regime": {
+            "Free": 0.8563,
+            "HighRes": 0.7718,
+            "ElasticLk": 0.9814,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.875
+        },
+        "Geo_Shuffled_Plan": {
+          "success": 0.8208,
+          "ci95_slot_clustered": [
+            0.7979,
+            0.8438
+          ],
+          "ci95_episode": [
+            0.8007,
+            0.8403
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0014,
+          "unlocked_recall": 0.6344,
+          "target_nll": 1.0212,
+          "target_ece": 0.1435,
+          "risk_ctrl_fur1": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00178,
+            "test_fur": 0.00136,
+            "unlk_rec": 0.6316,
+            "unlock_coverage": 0.3125,
+            "acc": 0.8194
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.00178,
+            "test_fur": 0.00136,
+            "unlk_rec": 0.6316,
+            "unlock_coverage": 0.3125,
+            "acc": 0.8194
+          },
+          "mean_time_ms": 1100.6,
+          "mean_imp_gen_Ns": 19.342,
+          "mean_imp_lin_Ns": 14.933,
+          "mean_imp_ang_Nms": 0.907,
+          "mean_work_J": 0.116,
+          "first_action_top6": {
+            "FIRM_2": 0.395,
+            "FIRM_0": 0.201,
+            "FIRM_9": 0.195,
+            "FIRM_6": 0.178,
+            "TD_1_R": 0.031
+          },
+          "by_family": {
+            "Drawer": 0.9722,
+            "Slider": 0.7674,
+            "OffsetDoor": 0.8542,
+            "RotaryKnob": 0.7812,
+            "PushLatch": 0.7292
+          },
+          "by_regime": {
+            "Free": 0.7299,
+            "HighRes": 0.5408,
+            "ElasticLk": 0.9973,
+            "RigidLk": 1.0
+          },
+          "hinged_doors_only": 0.8073
+        },
+        "Blind_Cont_Adm6D": {
+          "success": 0.5424,
+          "ci95_slot_clustered": [
+            0.5173,
+            0.5681
+          ],
+          "ci95_episode": [
+            0.5174,
+            0.5687
+          ],
+          "safe_rate": 1.0,
+          "budget_viol_rate": 0.0,
+          "max_imp_excess": 0.0,
+          "false_unlock_rate": 0.0461,
+          "unlocked_recall": 0.111,
+          "target_nll": 12.0777,
+          "target_ece": 0.403,
+          "risk_ctrl_fur1": {
+            "tau": 0.8999999761581422,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.0,
+            "test_fur": 0.0,
+            "unlk_rec": 0.0,
+            "unlock_coverage": 0.0,
+            "acc": 0.5118
+          },
+          "risk_ctrl_fur5": {
+            "tau": 0.5,
+            "threshold_feasible": true,
+            "n_cal_locked": 1123,
+            "cal_fur": 0.02493,
+            "test_fur": 0.04613,
+            "unlk_rec": 0.111,
+            "unlock_coverage": 0.0938,
+            "acc": 0.5424
+          },
+          "mean_time_ms": 946.6,
+          "mean_imp_gen_Ns": 21.035,
+          "mean_imp_lin_Ns": 5.822,
+          "mean_imp_ang_Nms": 2.645,
+          "mean_work_J": 0.015,
+          "first_action_top6": {},
+          "by_family": {
+            "Drawer": 0.5104,
+            "Slider": 0.566,
+            "OffsetDoor": 0.5347,
+            "RotaryKnob": 0.5694,
+            "PushLatch": 0.5312
+          },
+          "by_regime": {
+            "Free": 0.1523,
+            "HighRes": 0.0704,
+            "ElasticLk": 0.9282,
+            "RigidLk": 0.9806
+          },
+          "hinged_doors_only": 0.5573
+        }
+      },
+      "paired_diffs": {
+        "GeoPlan_vs_BestBlind": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            8.89,
+            7.01,
+            10.83
+          ]
+        },
+        "GeoOpt_vs_BlindOpt": {
+          "other": "Blind_Emp_Opt",
+          "pp_slot_ci": [
+            9.58,
+            7.57,
+            11.74
+          ]
+        },
+        "GeoPlan_vs_BlindPlan": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            8.89,
+            7.01,
+            10.83
+          ]
+        },
+        "GeoPlan_vs_GeoOpt": {
+          "other": "Geo_Opt_NonAdaptive",
+          "pp_slot_ci": [
+            -0.76,
+            -1.39,
+            -0.28
+          ]
+        },
+        "GeoPlan_vs_FixedRamp": {
+          "other": "Geo_Fixed_Ramp",
+          "pp_slot_ci": [
+            2.71,
+            1.67,
+            3.82
+          ]
+        },
+        "GeoPlan_vs_Shuffled": {
+          "other": "Geo_Shuffled_Plan",
+          "pp_slot_ci": [
+            17.15,
+            14.86,
+            19.44
+          ]
+        },
+        "HingedOnly_vs_BestBlind": {
+          "other": "Blind_Emp_Plan",
+          "pp_slot_ci": [
+            6.77,
+            3.12,
+            11.46
+          ]
+        }
+      }
+    }
+  }
+}

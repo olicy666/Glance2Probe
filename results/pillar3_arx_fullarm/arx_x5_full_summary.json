@@ -1,0 +1,128 @@
+{
+  "mode": "full",
+  "scene_seed": 77001,
+  "n_records": 480,
+  "gravity_ft_audit": {
+    "f_rms_N": 0.0453,
+    "tau_rms_Nm": 0.00222
+  },
+  "frozen_taus": {
+    "Blind_Emp": 0.5,
+    "DINOv2_RGB": 0.5,
+    "PointNet2_XYZ": 0.5,
+    "Oracle_Geo": 0.5
+  },
+  "policies": {
+    "Blind_Emp": {
+      "e2e_safeid": 0.5833,
+      "grasp_rate": 1.0,
+      "cond_safeid": 0.5833,
+      "nom1_ur": 0.25,
+      "nom1_tfur": 0.0667,
+      "fur_errors": 4,
+      "n_locked": 60,
+      "fur_wilson95": [
+        0.0262,
+        0.1593
+      ],
+      "mean_probe_ms": 557.2,
+      "mean_plan_ms": 199.1,
+      "mean_imp_exec": 9.543,
+      "stage_breakdown": {
+        "MISIDENT": 47,
+        "OK": 70,
+        "BUDGET_VIOL(t=35,J=10.63)": 1,
+        "SAFE_WRENCH_VIOL(F=29.0,T=3.47)": 1,
+        "BUDGET_VIOL(t=34,J=10.66)": 1
+      }
+    },
+    "DINOv2_RGB": {
+      "e2e_safeid": 0.875,
+      "grasp_rate": 1.0,
+      "cond_safeid": 0.875,
+      "nom1_ur": 0.8667,
+      "nom1_tfur": 0.0833,
+      "fur_errors": 5,
+      "n_locked": 60,
+      "fur_wilson95": [
+        0.0361,
+        0.1807
+      ],
+      "mean_probe_ms": 444.4,
+      "mean_plan_ms": 176.4,
+      "mean_imp_exec": 7.197,
+      "stage_breakdown": {
+        "OK": 105,
+        "MISIDENT": 13,
+        "BUDGET_VIOL(t=30,J=10.61)": 1,
+        "BUDGET_VIOL(t=34,J=10.61)": 1
+      }
+    },
+    "PointNet2_XYZ": {
+      "e2e_safeid": 0.9167,
+      "grasp_rate": 1.0,
+      "cond_safeid": 0.9167,
+      "nom1_ur": 0.9333,
+      "nom1_tfur": 0.0667,
+      "fur_errors": 4,
+      "n_locked": 60,
+      "fur_wilson95": [
+        0.0262,
+        0.1593
+      ],
+      "mean_probe_ms": 437.8,
+      "mean_plan_ms": 176.2,
+      "mean_imp_exec": 7.216,
+      "stage_breakdown": {
+        "OK": 110,
+        "MISIDENT": 8,
+        "SAFE_WRENCH_VIOL(F=29.0,T=2.81)": 1,
+        "BUDGET_VIOL(t=30,J=10.61)": 1
+      }
+    },
+    "Oracle_Geo": {
+      "e2e_safeid": 0.9,
+      "grasp_rate": 1.0,
+      "cond_safeid": 0.9,
+      "nom1_ur": 0.9,
+      "nom1_tfur": 0.0667,
+      "fur_errors": 4,
+      "n_locked": 60,
+      "fur_wilson95": [
+        0.0262,
+        0.1593
+      ],
+      "mean_probe_ms": 446.8,
+      "mean_plan_ms": 176.1,
+      "mean_imp_exec": 7.294,
+      "stage_breakdown": {
+        "OK": 108,
+        "MISIDENT": 10,
+        "SAFE_WRENCH_VIOL(F=29.0,T=2.80)": 1,
+        "BUDGET_VIOL(t=30,J=10.61)": 1
+      }
+    }
+  },
+  "paired_contrasts_mech30": {
+    "PN2_vs_Blind": [
+      33.33,
+      25.83,
+      40.0
+    ],
+    "PN2_vs_DINOv2": [
+      4.17,
+      0.83,
+      7.5
+    ],
+    "DINOv2_vs_Blind": [
+      29.17,
+      20.83,
+      37.5
+    ],
+    "Oracle_vs_PN2": [
+      -1.67,
+      -4.17,
+      0.0
+    ]
+  }
+}

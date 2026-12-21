@@ -1,0 +1,110 @@
+{
+  "B_Tight_450ms": {
+    "same_planner_DiD_pp": [
+      1.74,
+      -1.53,
+      4.79
+    ],
+    "val_best_blind_DiD_pp": [
+      10.56,
+      7.01,
+      14.03
+    ],
+    "opt_nonadapt_DiD_pp": [
+      10.69,
+      7.5,
+      14.03
+    ],
+    "hinged_same_planner_DiD_pp": [
+      -5.21,
+      -11.98,
+      1.56
+    ],
+    "hinged_best_blind_DiD_pp": [
+      26.56,
+      19.27,
+      34.38
+    ]
+  },
+  "B_Main_650ms": {
+    "same_planner_DiD_pp": [
+      12.01,
+      8.68,
+      15.62
+    ],
+    "val_best_blind_DiD_pp": [
+      12.01,
+      8.68,
+      15.62
+    ],
+    "opt_nonadapt_DiD_pp": [
+      11.67,
+      8.33,
+      15.21
+    ],
+    "hinged_same_planner_DiD_pp": [
+      25.0,
+      19.27,
+      30.73
+    ],
+    "hinged_best_blind_DiD_pp": [
+      25.0,
+      19.27,
+      30.73
+    ]
+  },
+  "B_Mid_900ms": {
+    "same_planner_DiD_pp": [
+      11.6,
+      9.03,
+      14.24
+    ],
+    "val_best_blind_DiD_pp": [
+      11.39,
+      8.89,
+      14.1
+    ],
+    "opt_nonadapt_DiD_pp": [
+      12.57,
+      9.93,
+      15.42
+    ],
+    "hinged_same_planner_DiD_pp": [
+      25.52,
+      19.27,
+      31.77
+    ],
+    "hinged_best_blind_DiD_pp": [
+      22.92,
+      16.15,
+      29.69
+    ]
+  },
+  "B_Loose_1400ms": {
+    "same_planner_DiD_pp": [
+      5.14,
+      3.4,
+      6.81
+    ],
+    "val_best_blind_DiD_pp": [
+      5.14,
+      3.4,
+      6.81
+    ],
+    "opt_nonadapt_DiD_pp": [
+      5.62,
+      3.33,
+      7.99
+    ],
+    "hinged_same_planner_DiD_pp": [
+      7.29,
+      2.08,
+      12.5
+    ],
+    "hinged_best_blind_DiD_pp": [
+      7.29,
+      2.08,
+      12.5
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.10
+torch>=2.1
+torchvision>=0.16
+timm>=0.9
+Pillow>=10.0
+matplotlib>=3.8
+# Note: Pillar 2 data generation and Pillar 3 ARX X5 full-arm simulation additionally require Isaac Sim / Isaac Lab (5.x) and cuRobo.
