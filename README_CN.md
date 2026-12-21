@@ -1,15 +1,15 @@
 <div align="center">
 
-# Budgeted Physical Identification（有界物理辨识）
+# Glance2Probe（有界物理辨识）
 
-**面向受限物理交互的机器人坐标系三维几何与解耦视觉融合**
+**Glance2Probe：面向受限物理交互的机器人坐标系三维几何与解耦视觉融合**
 
 *机制几何决定了有限物理交互在何处最具信息量。*<br/>
 *几何的视觉表征方式决定了该优势在分布偏移下能多稳定地保持。*<br/>
 *机器人执行动力学决定了源域风险校准在何处失效。*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2B5B84.svg)](LICENSE)
-[![Preprint PDF](https://img.shields.io/badge/论文全文-PDF-1E293B.svg)](paper/Budgeted_Physical_Identification_Preprint.pdf)
+[![Preprint PDF](https://img.shields.io/badge/论文全文-PDF-1E293B.svg)](paper/Glance2Probe_Preprint.pdf)
 [![English README](https://img.shields.io/badge/Docs-English-2A8C7D.svg)](README.md)
 
 </div>

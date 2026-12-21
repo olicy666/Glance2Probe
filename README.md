@@ -1,8 +1,8 @@
 <div align="center">
 
-# Budgeted Physical Identification
+# Glance2Probe
 
-**Budgeted Physical Identification with Robot-Frame Geometry and Decoupled Visual Fusion**
+**Glance2Probe: Budgeted Physical Identification with Robot-Frame Geometry and Decoupled Visual Fusion**
 
 *Mechanism geometry determines where limited physical interaction is most informative.*<br/>
 *How that geometry is represented determines how reliably that advantage survives distribution shift.*<br/>
@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2B5B84.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-2A8C7D.svg)](requirements.txt)
 [![Isaac Lab / PhysX](https://img.shields.io/badge/Simulator-Isaac%20Lab%20%2F%20PhysX-C88A2E.svg)](src/fullarm_transfer/run_arx_x5_fullarm.py)
-[![Preprint PDF](https://img.shields.io/badge/Paper-Preprint%20PDF-1E293B.svg)](paper/Budgeted_Physical_Identification_Preprint.pdf)
+[![Preprint PDF](https://img.shields.io/badge/Paper-Preprint%20PDF-1E293B.svg)](paper/Glance2Probe_Preprint.pdf)
 [![中文文档](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-C45A3B.svg)](README_CN.md)
 
 </div>
@@ -75,9 +75,9 @@ We isolate perception, visual representation, and articulated execution dynamics
 ## Repository Structure
 
 ```text
-Budgeted-Physical-Identification/
+Glance2Probe/
 ├── paper/
-│   ├── Budgeted_Physical_Identification_Preprint.pdf   # Full 12-page paper (8p main + Appendix A–K)
+│   ├── Glance2Probe_Preprint.pdf                       # Full 12-page paper (8p main + Appendix A–K)
 │   └── figures/                                        # Vector PDF figures (Fig 1–4)
 ├── docs/assets/                                        # High-DPI PNG previews of Fig 1–4
 ├── src/
