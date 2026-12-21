@@ -23,24 +23,24 @@
 
 ---
 
-## 实拍演示 — 现代隐形厨房挑战（6-DoF ARX X5 零样本闭环）
+## 实拍演示 — 现代隐形厨房挑战（0.66M TCP-3D 全胜 305.1M 2D DINOv2-L）
 
-以下全部画面均在 **Isaac Sim 5.1 / PhysX 5** 中实时仿真渲染，直接部署**完全冻结、零厨房微调的 `0.66M Glance2Probe-3D`** 与真实 6-DoF ARX X5 动力学控制：
+以下全部 4 幕均为 **Isaac Sim 5.1 / PhysX 5** 实时物理仿真：将**完全冻结、零厨房微调的 `0.66M Glance2Probe-3D`** 与 **参数量大 460 倍的 `305.1M DINOv2-L`（2D RGB）** 放在同一台 6-DoF **ARX X5** 机械臂和同一帧厨房视觉输入下正面对决（**4 战 4 胜**）：
 
 <div align="center">
   <a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">
     <img src="docs/assets/hidden_kitchen_preview.gif" width="92%" alt="Glance2Probe 现代隐形厨房挑战 1080p 演示预览" />
   </a>
   <br/>
-  <strong><a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">▶ 点击观看 / 下载 1080p 全高清完整视频（33.5 秒，7.1 MB MP4）</a></strong>
+  <strong><a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">▶ 点击观看 / 下载 1080p 全高清完整视频（MP4）</a></strong>
 </div>
 
-| 幕次 | 隐形厨房挑战 | 对照组表现 | **Glance2Probe-3D（0.66M 冻结零样本）** | 核心亮点 |
+| 幕次 | 隐形厨房挑战 | **2D 对照组：DINOv2-L（305.1M）** | **Glance2Probe-3D（0.66M，小 460×）** | 相对 2D 视觉的核心优势 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Act 1** | 按压反弹橡木抽屉（`-Y`） | 盲探 Blind：**失败**（`650 ms` 超时） | **通过 ✓**（`200 ms`，`8.5 N`） | 3D 先验预排除 22/24 错误轴向 |
-| **Act 2** | 隐藏合页胡桃木门（`52°` 倾斜相机） | DINOv2-L（305.1M）：**失败**（先验 `0.0%`） | **通过 ✓**（`317 ms`，`23.3 N`） | 参数小 `460×` · TCP 3D 天然旋转不变 |
-| **Act 3** | 按压/旋转两用咖啡机旋钮（`+Ry`） | — *（首探 `-Y` 遇刚性止挡）* | **通过 ✓**（`567 ms`，`24.0 N`） | 2 步 VoI 闭环自适应切 `+Ry` 拧开 |
-| **Act 4** | 儿童安全暗钩弹性假锁（`Locked`） | 刚性锁：**通过 ✓**（`0 mm`，`24.0 N`） | **通过 ✓**（`367 ms`，`28.2 → 4.2 mm`） | Load–Unload 回弹识破 `28.2 mm` 假位移 |
+| **Act 1** | 按压反弹橡木抽屉（`-Y`，`52°` 倾斜视角） | **失败 ×**（`-Y` 先验仅 `0.3%`，`650 ms` 超时） | **通过 ✓**（`317 ms`，`21.7 N`） | TCP 3D 天然旋转不变，直锁 `-Y` |
+| **Act 2** | 隐藏合页胡桃木门（`Door0_L`，`52°` 倾斜视角） | **失败 ×**（先验 `0.0%`，`633 ms` 误判） | **通过 ✓**（`317 ms`，`23.3 N`） | 倾斜视角下仍 `93.9%` 锁中 3 门候选 |
+| **Act 3** | 按压/旋转咖啡机旋钮（`+Ry`，`52°` 倾斜视角） | **失败 ×**（先验 `0.0%`，`600 ms` 误判） | **通过 ✓**（`650 ms`，仅 `1.3 N` 轻拧） | 远距/倾斜下 TCP 裁剪仍 `99.8%` 锁定旋钮 |
+| **Act 4** | 儿童安全暗钩弹性假锁（`Locked`，外观同 Act 1） | **失败 ×** *（纯 2D 盲锁：误解锁并撞出 `43.8 N` 过载！）* | **通过 ✓**（`367 ms`，`29.0 N`，`28→4 mm`） | Load–Unload 回弹安全识破内部暗锁 |
 
 ---
 

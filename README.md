@@ -27,24 +27,24 @@
 
 ---
 
-## Live Demo — The Modern Hidden Kitchen Challenge (Zero-Shot ARX X5)
+## Live Demo — The Modern Hidden Kitchen Challenge (0.66M TCP-3D vs. 305.1M 2D DINOv2-L)
 
-All footage below is rendered live in **Isaac Sim 5.1 / PhysX 5** with our **100% frozen zero-shot `0.66M Glance2Probe-3D`** policy, gravity-compensated wrist F/T control, and full 6-DoF **ARX X5** dynamics (zero kitchen fine-tuning).
+All footage below is rendered live in **Isaac Sim 5.1 / PhysX 5** with our **100% frozen zero-shot `0.66M Glance2Probe-3D`** policy head-to-head against **`305.1M DINOv2-L` (2D RGB, `460×` larger)** on a real 6-DoF **ARX X5** arm (zero kitchen fine-tuning).
 
 <div align="center">
   <a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">
     <img src="docs/assets/hidden_kitchen_preview.gif" width="92%" alt="Glance2Probe Modern Hidden Kitchen Challenge 1080p Preview" />
   </a>
   <br/>
-  <strong><a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">▶ Watch / Download Full 1080p HD Video (33.5 s, 7.1 MB MP4)</a></strong>
+  <strong><a href="https://github.com/olicy666/Glance2Probe/raw/main/docs/assets/Glance2Probe_HiddenKitchen_Demo_1080p.mp4">▶ Watch / Download Full 1080p HD Video (MP4)</a></strong>
 </div>
 
-| Act | Kitchen Challenge | Baseline Outcome | **Glance2Probe-3D (0.66M, Frozen)** | Key Mechanism |
+| Act | Hidden Kitchen Challenge | **2D Baseline: DINOv2-L (305.1M)** | **Glance2Probe-3D (0.66M, 460× Smaller)** | Why 3D + Probing Wins |
 | :--- | :--- | :--- | :--- | :--- |
-| **Act 1** | Push-to-Open Oak Pantry Drawer (`-Y`) | Blind: **FAIL** (`650 ms` timeout) | **PASS ✓** (`200 ms`, `8.5 N`) | 3D prior eliminates 22 of 24 wrong axes |
-| **Act 2** | Hidden-Hinge Walnut Door (`52°` tilted cam) | DINOv2-L (305.1M): **FAIL** (`0.0%` prior) | **PASS ✓** (`317 ms`, `23.3 N`) | `460×` smaller · roll-invariant TCP 3D |
-| **Act 3** | Dual-Mode Espresso Rotary Dial (`+Ry`) | — *(1st probe `-Y` hits rigid stop)* | **PASS ✓** (`567 ms`, `24.0 N`) | 2-step VoI adapts in closed loop to `+Ry` |
-| **Act 4** | Child-Safety Elastic-Lock Trap (`Locked`) | Rigid Lock: **PASS ✓** (`0 mm`, `24.0 N`) | **PASS ✓** (`367 ms`, `28.2 → 4.2 mm`) | Load–Unload recoil exposes false yield |
+| **Act 1** | Push-to-Open Oak Drawer (`-Y`, `52°` cam) | **FAIL ×** (`0.3%` prior, `650 ms` timeout) | **PASS ✓** (`317 ms`, `21.7 N`) | Roll-invariant TCP 3D locks `-Y` |
+| **Act 2** | Hidden-Hinge Walnut Door (`Door0_L`, `52°` cam) | **FAIL ×** (`0.0%` prior, `633 ms`) | **PASS ✓** (`317 ms`, `23.3 N`) | `93.9%` prior on 3 door modes under roll |
+| **Act 3** | Espresso Rotary Dial (`+Ry`, `52°` cam) | **FAIL ×** (`0.0%` prior, `600 ms`) | **PASS ✓** (`650 ms`, `1.3 N` twist) | `99.8%` knob prior at robot-head distance |
+| **Act 4** | Child-Safety Elastic Lock (`Locked`, identical RGB) | **FAIL ×** *(2D-Only: False Unlock, `43.8 N` jam!)* | **PASS ✓** (`367 ms`, `29.0 N`, `28→4 mm`) | Load–Unload recoil exposes concealed latch |
 
 ---
 
